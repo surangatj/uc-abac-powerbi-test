@@ -155,7 +155,7 @@ I was still the viewer, and I'm still in `pii_readers`. I got Stockholm only, wi
 
 With SSO on, Databricks saw me again and I got everything. Then I removed myself from `pii_readers` and refreshed. Same report, same viewer, and now Stockholm only with masked values. The result followed the person, which is exactly what you want for personal data.
 
-The catch: it wasn't instant. I removed myself at 17:13:01. Databricks still counted me as a member at 17:17:07 and caught up at 17:17:39. So for about four and a half minutes, a person you've just removed is still a member as far as the policies are concerned.
+The catch: it wasn't instant. Databricks still counted me as a member for about four and a half minutes after I removed myself. So for a few minutes, someone you've just removed still gets the exempt view.
 
 I counted every Power BI query on the test warehouse afterwards: 40 ran as me, 8 as the service principal. None came in without a named identity.
 
