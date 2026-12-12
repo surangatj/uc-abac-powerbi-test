@@ -1,0 +1,8 @@
+# DAX that "Publish to Power BI" generated for mv_customer_revenue (read from TMDL view, 2026-12-12)
+measure total_revenue_sek     = SUM('mv_customer_revenue'[revenue_sek])
+measure customer_count        = COUNT('mv_customer_revenue'[customer_id]) + 0
+measure distinct_personnummer = DISTINCTCOUNTNOBLANK('mv_customer_revenue'[personnummer]) + 0
+measure max_personnummer      = MAX('mv_customer_revenue'[personnummer])
+measure born_1990s            = CALCULATE(COUNTROWS('mv_customer_revenue'), KEEPFILTERS(NOT(ISBLANK('mv_customer_revenue'[personnummer])) && EXACT(LEFT('mv_customer_revenue'[personnummer], 3), "199"))) + 0
+# each measure carries: annotation 'UC.MetricView.SourceMetricView' = `abac_pbi_test`.`crm`.`mv_customer_revenue`
+# model columns (all visible): region, signup_year, customer_id, revenue_sek (Currency), personnummer

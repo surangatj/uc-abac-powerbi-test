@@ -1,0 +1,30 @@
+[
+ {
+  "round": "2-basic-sp",
+  "executed_as": "restricted SP",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "select `region`,\r\n    `personnummer`,\r\n    `C1`\r\nfrom \r\n(\r\n    select `region`,\r\n        `personnummer`,\r\n        sum(`revenue_sek`) as `C1`\r\n    from `abac_pbi_test`.`crm`.`mv_customer_revenue`\r\n    group by `region`,\r\n        `personnummer`\r\n) as `ITBL`\r\nwhere not `C1` is null\r\nlimit 5"
+ },
+ {
+  "round": "2-basic-sp",
+  "executed_as": "restricted SP",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "select `region`\r\nfrom `abac_pbi_test`.`crm`.`mv_customer_revenue`\r\ngroup by `region`\r\nlimit 1000001"
+ },
+ {
+  "round": "2-basic-sp",
+  "executed_as": "restricted SP",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "select `personnummer`\r\nfrom \r\n(\r\n    select `region`,\r\n        `signup_year`,\r\n        `customer_id`,\r\n        `revenue_sek`,\r\n        `personnummer`,\r\n        `total_revenue_sek`,\r\n        `customer_count`,\r\n        `distinct_personnummer`,\r\n        `max_personnummer`,\r\n        `born_1990s`\r\n    from `abac_pbi_test`.`crm`.`mv_customer_revenue`\r\n    where not `personnummer` is null\r\n) as `ITBL`\r\ngroup by `personnummer`\r\nlimit 1000001"
+ },
+ {
+  "round": "2-basic-sp",
+  "executed_as": "restricted SP",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "select `region`,\r\n    count(`customer_id`) as `C1`,\r\n    sum(`revenue_sek`) as `C2`,\r\n    max(`personnummer`) as `C3`,\r\n    count(distinct(`personnummer`)) as `C4`\r\nfrom `abac_pbi_test`.`crm`.`mv_customer_revenue`\r\ngroup by `region`\r\nlimit 1000001"
+ }
+]

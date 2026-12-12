@@ -1,0 +1,65 @@
+[
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "select `region`\r\nfrom `abac_pbi_test`.`crm`.`mv_customer_revenue`\r\ngroup by `region`\r\nlimit 1000001"
+ },
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "select `region`,\r\n    count(1) as `C1`\r\nfrom \r\n(\r\n    select `region`,\r\n        `signup_year`,\r\n        `customer_id`,\r\n        `revenue_sek`,\r\n        `personnummer`,\r\n        `total_revenue_sek`,\r\n        `customer_count`,\r\n        `distinct_personnummer`,\r\n        `max_personnummer`,\r\n        `born_1990s`\r\n    from `abac_pbi_test`.`crm`.`mv_customer_revenue`\r\n    where `personnummer` in ('19931223-3626', '19910223-0444', '19961022-6808', '19950913-6993', '19990110-6438', '19960702-5032', '19911005-3996', '19920403-0259', '19950524-5217', '19991030-4477', '19941012-1665', '19900826-4181', '19930513-0074', '19921113-3811', '19970421-3071', '19960312-3256', '19971201-6623', '19901216-5957', '19900506-2405', '19950201-3441', '19910615-2220', '19980208-1110', '19980920-4662', '19961230-1295', '19920125-5772', '19990320-0925', '19970811-4847', '19980531-2886', '19951121-1480', '19930902-1850', '19940804-7178', '19930305-5587', '19990710-2701', '19940414-5402', '19930625-7363', '19920724-2035', '19900114-0629')\r\n) as `ITBL`\r\ngroup by `region`\r\nlimit 1000001"
+ },
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "select `personnummer`\r\nfrom \r\n(\r\n    select `region`,\r\n        `signup_year`,\r\n        `customer_id`,\r\n        `revenue_sek`,\r\n        `personnummer`,\r\n        `total_revenue_sek`,\r\n        `customer_count`,\r\n        `distinct_personnummer`,\r\n        `max_personnummer`,\r\n        `born_1990s`\r\n    from `abac_pbi_test`.`crm`.`mv_customer_revenue`\r\n    where not `personnummer` is null\r\n) as `ITBL`\r\ngroup by `personnummer`\r\nlimit 1000001"
+ },
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "select `region`,\r\n    count(`customer_id`) as `C1`,\r\n    sum(`revenue_sek`) as `C2`,\r\n    max(`personnummer`) as `C3`,\r\n    count(distinct(`personnummer`)) as `C4`\r\nfrom `abac_pbi_test`.`crm`.`mv_customer_revenue`\r\ngroup by `region`\r\nlimit 1000001"
+ },
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "Listing cross references"
+ },
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "Listing cross references"
+ },
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "Listing primary keys"
+ },
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "Listing columns 'catalog : abac\\_pbi\\_test, schemaPattern : crm, tablePattern : mv\\_customer\\_revenue, columnName : null'"
+ },
+ {
+  "round": "1-oauth-<privileged_user>",
+  "executed_as": "privileged (<privileged_user>)",
+  "client": "PowerBI",
+  "status": "FINISHED",
+  "sql": "Listing catalogs"
+ }
+]
