@@ -2,6 +2,8 @@
 
 Test files for my article [The mask made it to Power BI. The viewer didn't.](ARTICLE.md)
 
+Read it on [Medium](https://medium.com/@suranga4/the-mask-made-it-to-power-bi-the-viewer-didnt-73de59a7ee94), [LinkedIn](https://www.linkedin.com/pulse/mask-made-power-bi-viewer-didnt-suranga-nanayakkara-rt9yf/) or the [Databricks Community](https://community.databricks.com/t5/community-articles/the-mask-made-it-to-power-bi-the-viewer-didn-t/m-p/179966).
+
 On 8 December 2026 Databricks made ABAC on views and Publish to Power BI for metric views generally available. I wanted to know if a personnummer mask set on a table still holds when someone opens a Power BI report built on a metric view on top of it. So I tested it in my own lab workspace, as a privileged user and as a restricted service principal:
 
 ```
